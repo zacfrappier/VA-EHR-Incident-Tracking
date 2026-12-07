@@ -23,3 +23,30 @@ VALUES
     ('Department of Defense', 'Government Agency', NULL),
     ('Local Facility IT', 'Facility Support Team', NULL)
 ON CONFLICT (party_name) DO NOTHING;
+
+INSERT INTO va_party (party_id, employee_or_unit_identifier, department_name)
+SELECT
+    party_id,
+    CASE party_name
+        WHEN 'Department of Veterans Affairs' THEN 'VA-AGENCY'
+        ELSE 'VA-FACILITY-IT'
+    END,
+    CASE party_name
+        WHEN 'Department of Veterans Affairs' THEN 'EHR Operations'
+        ELSE 'Facility IT Support'
+    END
+FROM responsible_party
+WHERE party_name IN ('Department of Veterans Affairs', 'Local Facility IT')
+ON CONFLICT (party_id) DO NOTHING;
+
+INSERT INTO external_party (party_id, organization_name, contract_identifier)
+SELECT
+    party_id,
+    party_name,
+    CASE party_name
+        WHEN 'Oracle Health' THEN 'ORACLE-EHR-PROTOTYPE'
+        ELSE 'DOD-EHR-PARTNER'
+    END
+FROM responsible_party
+WHERE party_name IN ('Oracle Health', 'Department of Defense')
+ON CONFLICT (party_id) DO NOTHING;
