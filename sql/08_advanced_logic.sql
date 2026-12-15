@@ -106,6 +106,7 @@ BEGIN
 END;
 $$;
 
+--for demonstration
 DROP TRIGGER IF EXISTS trg_audit_incident_status ON performance_incident;
 
 CREATE TRIGGER trg_audit_incident_status

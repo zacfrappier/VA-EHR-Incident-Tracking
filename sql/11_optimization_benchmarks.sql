@@ -1,6 +1,7 @@
+-- Run First
 SET search_path TO va_ehr_tracking, public;
 
--- Run this file after sql/07_generate_large_dataset.sql.
+
 -- Capture each EXPLAIN ANALYZE result in results/ before and after applying
 -- the indexes. The exact plan chosen depends on PostgreSQL statistics and
 -- hardware, so the measured plans are the evidence for the final report.
@@ -9,6 +10,7 @@ SET search_path TO va_ehr_tracking, public;
 -- Query A: urgent unresolved incidents by facility
 -- ================================================================
 
+-- RUN THIS FIRST
 -- BEFORE: remove the indexes being tested.
 DROP INDEX IF EXISTS idx_incident_status_priority;
 DROP INDEX IF EXISTS idx_incident_facility_facility;

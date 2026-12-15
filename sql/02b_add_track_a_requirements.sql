@@ -1,7 +1,7 @@
 SET search_path TO va_ehr_tracking, public;
 
 -- Migration for databases created with the earlier version of
--- 02_create_tables.sql. Run this once before scripts 04 and 07.
+-- 02_create_tables.sql. 
 
 CREATE TABLE IF NOT EXISTS va_party (
     party_id BIGINT PRIMARY KEY,

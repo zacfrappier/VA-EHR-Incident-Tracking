@@ -1,6 +1,8 @@
 SET search_path TO va_ehr_tracking, public;
 
--- CTE + window-function analysis: rank facilities by unresolved incident load.
+-- CTE + window-function analysis: 
+-- rank facilities by unresolved incident load.
+
 WITH facility_incidents AS (
     SELECT
         f.facility_id,

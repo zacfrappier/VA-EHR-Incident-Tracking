@@ -1,3 +1,4 @@
+--RUN FIRST
 SET search_path TO va_ehr_tracking, public;
 
 -- 1. Show incidents with their affected facilities.
@@ -16,6 +17,7 @@ JOIN facility AS f
     ON f.facility_id = inf.facility_id
 ORDER BY i.start_time DESC;
 
+--THIS ONE IS BEST
 -- 2. Identify incidents linked to patient-safety events.
 SELECT
     i.incident_id,
@@ -72,6 +74,7 @@ ORDER BY
     END,
     reported_at;
 
+--SECOND BEST
 -- 6. Show an incident's root cause and remediation actions.
 SELECT
     i.incident_id,

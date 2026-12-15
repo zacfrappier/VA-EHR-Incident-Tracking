@@ -1,3 +1,6 @@
+-- this reduce amount of code, 
+--instead of va_ehr_tracking.<tableName>
+-- just use <tableName>
 SET search_path TO va_ehr_tracking, public;
 
 CREATE TABLE facility (
